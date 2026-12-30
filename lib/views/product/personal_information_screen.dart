@@ -31,7 +31,7 @@ class PersonalInformationScreen extends StatelessWidget {
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.all(MediaQuery.of(context).size.width * 0.05),
         child: Form(
           key: controller.formKey, // Attach the validation key
           child: Column(

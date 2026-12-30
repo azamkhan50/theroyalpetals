@@ -1,20 +1,36 @@
+import java.util.Properties
+import java.io.FileInputStream
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'dev.flutter.flutter-gradle-plugin'
 
 android {
     namespace 'com.theroyalpetals'
-    compileSdkVersion 36
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.theroyalpetals"
-        minSdkVersion flutter.minSdkVersion
-        targetSdkVersion 36
+        minSdk flutter.minSdkVersion
+        targetSdk 36
         versionCode 1
         versionName "1.0.0"
         manifestPlaceholders = [appAuthRedirectScheme: "shop.81516691692.app"]
-      // manifestPlaceholders = [appAuthRedirectScheme: "com.theroyalpetals"]
-       // manifestPlaceholders = [appAuthRedirectScheme: "com.theroyalpetals.auth"]
+    }
+
+    signingConfigs {
+        release {
+            storeFile = file(keystoreProperties['storeFile'])
+            storePassword = keystoreProperties['storePassword']
+            keyAlias = keystoreProperties['keyAlias']
+            keyPassword = keystoreProperties['keyPassword']
+        }
     }
 
     buildTypes {
@@ -24,8 +40,8 @@ android {
             shrinkResources false
         }
         release {
-            signingConfig signingConfigs.debug
-            minifyEnabled true         // Must be true for shrinkResources
+            signingConfig signingConfigs.release
+            minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

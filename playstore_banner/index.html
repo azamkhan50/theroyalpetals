@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Royal Petals — Play Store Feature Graphic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600;1,700&family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0D0906;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ── Banner shell ── */
+    .banner {
+      position: relative;
+      width: 1024px;
+      height: 500px;
+      overflow: hidden;
+      background: #1A1209;
+      flex-shrink: 0;
+    }
+
+    /* ── Deep-space background texture ── */
+    .banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 62% 50%, rgba(195,154,56,0.055) 0%, transparent 65%),
+        radial-gradient(ellipse 35% 55% at 15% 50%, rgba(120,40,40,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 100% at 50% 50%, #1C0D07 40%, #120802 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Subtle noise grain ── */
+    .banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ── SVG floral panel (left 42%) ── */
+    .floral-panel {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 430px;
+      height: 500px;
+      z-index: 2;
+    }
+
+    /* ── Text content (right side) ── */
+    .content {
+      position: absolute;
+      left: 400px;
+      top: 0;
+      width: 624px;
+      height: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      padding: 0 60px 0 30px;
+      gap: 0;
+    }
+
+    /* Micro label */
+    .micro-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10.5px;
+      font-weight: 400;
+      font-style: normal;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: #C39A38;
+      margin-bottom: 14px;
+      opacity: 0.88;
+    }
+
+    /* Ornamental divider */
+    .ornament-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      width: 100%;
+      justify-content: center;
+    }
+    .ornament-line.below { margin-top: 12px; margin-bottom: 18px; }
+
+    .orn-rule {
+      height: 1px;
+      width: 90px;
+      background: linear-gradient(to right, transparent, #C39A38, transparent);
+    }
+    .orn-rule.rev {
+      background: linear-gradient(to left, transparent, #C39A38, transparent);
+    }
+
+    /* Diamond ornament */
+    .orn-diamond {
+      width: 7px;
+      height: 7px;
+      background: #C39A38;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    /* App name */
+    .app-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 64px;
+      line-height: 1.0;
+      letter-spacing: 0.01em;
+      text-align: center;
+      background: linear-gradient(170deg, #E8C97A 0%, #C39A38 45%, #E8C97A 75%, #B88A2A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0;
+      /* subtle text-shadow via filter */
+      filter: drop-shadow(0 0 18px rgba(195,154,56,0.35));
+    }
+
+    /* Tagline */
+    .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: normal;
+      font-weight: 300;
+      font-size: 15px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #F5EDD8;
+      opacity: 0.75;
+      text-align: center;
+    }
+
+    /* Sprig below tagline */
+    .sprig {
+      margin-top: 20px;
+    }
+
+    /* ── Corner flourishes ── */
+    .corner-svg {
+      position: absolute;
+      z-index: 6;
+    }
+    .corner-svg.tl { top: 16px; left: 16px; }
+    .corner-svg.tr { top: 16px; right: 16px; transform: scaleX(-1); }
+    .corner-svg.bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
+    .corner-svg.br { bottom: 16px; right: 16px; transform: scale(-1); }
+
+    /* ── Vertical fade separator ── */
+    .fade-sep {
+      position: absolute;
+      left: 390px;
+      top: 0;
+      width: 80px;
+      height: 100%;
+      background: linear-gradient(to right, transparent, rgba(26,18,9,0.6) 40%, rgba(26,18,9,0.0) 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="banner">
+
+  <!-- ══════════════════════════════════════════
+       LEFT: Floral SVG Composition
+  ══════════════════════════════════════════ -->
+  <svg class="floral-panel" viewBox="0 0 430 500" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Rose petal gradient — muted burgundy with gold edge -->
+      <radialGradient id="petal1" cx="35%" cy="30%" r="65%">
+        <stop offset="0%" stop-color="#5C1A1A"/>
+        <stop offset="55%" stop-color="#3D0F0F"/>
+        <stop offset="100%" stop-color="#2A0808"/>
+      </radialGradient>
+      <radialGradient id="petal2" cx="50%" cy="50%" r="60%">
+        <stop offset="0%" stop-color="#6B2020"/>
+        <stop offset="70%" stop-color="#3E1010"/>
+        <stop offset="100%" stop-color="#2C0A0A"/>
+      </radialGradient>
+      <radialGradient id="petal3" cx="65%" cy="40%" r="55%">
+        <stop offset="0%" stop-color="#4A1212"/>
+        <stop offset="100%" stop-color="#220808"/>
+      </radialGradient>
+      <radialGradient id="centreRose" cx="40%" cy="35%" r="70%">
+        <stop offset="0%" stop-color="#7A2828"/>
+        <stop offset="45%" stop-color="#501515"/>
+        <stop offset="100%" stop-color="#300A0A"/>
+      </radialGradient>
+      <radialGradient id="smallRose" cx="40%" cy="35%" r="70%">
+        <stop offset="0%" stop-color="#622222"/>
+        <stop offset="55%" stop-color="#3C1010"/>
+        <stop offset="100%" stop-color="#260808"/>
+      </radialGradient>
+      <!-- Leaf gradient -->
+      <linearGradient id="leaf1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#2A3518"/>
+        <stop offset="100%" stop-color="#1A2210"/>
+      </linearGradient>
+      <linearGradient id="leaf2" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1E2C12"/>
+        <stop offset="100%" stop-color="#131C0B"/>
+      </linearGradient>
+      <!-- Gold edge shimmer -->
+      <linearGradient id="goldEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#C39A38" stop-opacity="0.5"/>
+        <stop offset="50%" stop-color="#E8C97A" stop-opacity="0.25"/>
+        <stop offset="100%" stop-color="#C39A38" stop-opacity="0.4"/>
+      </linearGradient>
+      <linearGradient id="goldEdge2" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#B8882A" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#C39A38" stop-opacity="0.2"/>
+      </linearGradient>
+      <!-- Ambient glow behind roses -->
+      <radialGradient id="glowBg" cx="50%" cy="55%" r="50%">
+        <stop offset="0%" stop-color="#4A1515" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#1A1209" stop-opacity="0"/>
+      </radialGradient>
+      <!-- Petal scatter gradient -->
+      <radialGradient id="petalScatter" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#7A2828"/>
+        <stop offset="100%" stop-color="#3A0F0F"/>
+      </radialGradient>
+      <filter id="softBlur">
+        <feGaussianBlur stdDeviation="1.2"/>
+      </filter>
+      <filter id="petalBlur">
+        <feGaussianBlur stdDeviation="0.6"/>
+      </filter>
+    </defs>
+
+    <!-- Ambient glow -->
+    <ellipse cx="190" cy="270" rx="200" ry="210" fill="url(#glowBg)"/>
+
+    <!-- ─── LEAVES & VINES ─── -->
+    <!-- Large sweeping leaves bottom-left -->
+    <path d="M 30 490 Q 60 430 110 400 Q 140 385 160 360 Q 145 390 125 420 Q 95 455 60 490 Z"
+          fill="url(#leaf1)" opacity="0.7"/>
+    <path d="M 10 470 Q 50 420 90 380 Q 120 355 145 325"
+          fill="none" stroke="#2A3518" stroke-width="2" opacity="0.5"/>
+
+    <!-- Mid leaves -->
+    <path d="M 70 440 Q 120 400 155 355 Q 175 325 185 295 Q 165 330 140 368 Q 105 410 65 445 Z"
+          fill="url(#leaf2)" opacity="0.65"/>
+    <path d="M 75 445 Q 110 400 150 360 Q 170 335 185 300"
+          fill="none" stroke="#1E2C12" stroke-width="1.5" opacity="0.45"/>
+
+    <!-- Upper right leaf cluster -->
+    <path d="M 290 120 Q 330 85 365 70 Q 390 60 405 50 Q 380 65 355 82 Q 320 100 288 130 Z"
+          fill="url(#leaf1)" opacity="0.55"/>
+    <path d="M 290 118 Q 325 88 358 72 Q 382 60 405 50"
+          fill="none" stroke="#2A3518" stroke-width="1.5" opacity="0.4"/>
+
+    <path d="M 310 145 Q 360 110 395 88 Q 415 74 420 65 Q 395 80 360 105 Q 315 140 308 152 Z"
+          fill="url(#leaf2)" opacity="0.5"/>
+
+    <!-- Curling vine stems -->
+    <path d="M 85 490 Q 110 450 130 410 Q 148 375 155 340 Q 165 300 190 270 Q 215 242 230 210"
+          fill="none" stroke="#2A3A15" stroke-width="1.8" opacity="0.5" stroke-linecap="round"/>
+    <path d="M 55 490 Q 90 445 118 400 Q 145 358 165 315 Q 182 278 205 248"
+          fill="none" stroke="#243012" stroke-width="1.2" opacity="0.4" stroke-linecap="round"/>
+
+    <!-- Thin curling tendrils -->
+    <path d="M 165 315 Q 185 305 195 288 Q 200 275 192 262"
+          fill="none" stroke="#2A3A15" stroke-width="1" opacity="0.5" stroke-linecap="round"/>
+    <path d="M 192 262 Q 200 255 210 260 Q 218 265 212 274"
+          fill="none" stroke="#2A3A15" stroke-width="0.8" opacity="0.4" stroke-linecap="round"/>
+
+    <path d="M 200 248 Q 225 230 240 212 Q 252 198 248 182"
+          fill="none" stroke="#243012" stroke-width="1" opacity="0.4" stroke-linecap="round"/>
+    <path d="M 248 182 Q 255 170 265 175 Q 272 180 265 190"
+          fill="none" stroke="#243012" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
+
+    <!-- Right side vine -->
+    <path d="M 360 170 Q 340 195 318 222 Q 298 248 285 278 Q 270 310 265 345"
+          fill="none" stroke="#2A3A15" stroke-width="1.4" opacity="0.4" stroke-linecap="round"/>
+
+    <!-- ─── LARGE MAIN ROSE (center-left, dominant) ─── -->
+    <!-- Outermost petals — back layer -->
+    <path d="M 185 285 Q 148 258 128 228 Q 112 202 122 182 Q 134 165 160 170 Q 175 173 185 185 Q 185 165 198 153 Q 215 140 232 148 Q 248 158 248 178 Q 255 162 270 158 Q 288 155 298 170 Q 306 185 298 205 Q 285 225 265 235 Q 292 240 302 260 Q 310 278 298 295 Q 284 310 262 305 Q 278 325 270 345 Q 260 362 242 360 Q 224 357 215 340 Q 202 355 182 352 Q 162 348 158 328 Q 155 310 168 298 Q 148 295 138 278 Q 130 262 140 248 Q 152 234 172 238 Q 178 262 185 285 Z"
+          fill="url(#petal1)" opacity="0.9"/>
+    <!-- Gold edge on outer petal -->
+    <path d="M 185 285 Q 148 258 128 228 Q 112 202 122 182 Q 134 165 160 170 Q 175 173 185 185"
+          fill="none" stroke="url(#goldEdge)" stroke-width="1.2" opacity="0.6"/>
+    <path d="M 270 158 Q 288 155 298 170 Q 306 185 298 205 Q 285 225 265 235"
+          fill="none" stroke="url(#goldEdge2)" stroke-width="1" opacity="0.5"/>
+
+    <!-- Mid petals -->
+    <path d="M 215 270 Q 192 250 182 228 Q 174 210 182 196 Q 192 183 208 188 Q 218 192 222 204 Q 228 190 240 185 Q 255 181 264 193 Q 270 205 262 220 Q 278 218 285 232 Q 290 248 280 260 Q 268 272 252 268 Q 260 282 252 296 Q 242 308 228 304 Q 214 300 212 285 Q 202 296 188 294 Q 176 290 176 276 Q 177 263 190 258 Q 202 268 215 270 Z"
+          fill="url(#petal2)" opacity="0.95"/>
+    <!-- Gold edge mid petal -->
+    <path d="M 182 196 Q 192 183 208 188 Q 218 192 222 204"
+          fill="none" stroke="#C39A38" stroke-width="0.8" opacity="0.5"/>
+    <path d="M 264 193 Q 270 205 262 220"
+          fill="none" stroke="#C39A38" stroke-width="0.8" opacity="0.45"/>
+
+    <!-- Inner petals -->
+    <path d="M 228 255 Q 215 242 212 228 Q 210 217 218 210 Q 226 204 235 210 Q 240 202 250 202 Q 260 202 262 214 Q 264 226 255 234 Q 265 238 264 250 Q 262 262 250 265 Q 238 268 232 260 Q 228 268 218 268 Q 210 266 210 256 Q 211 247 220 244 Q 224 250 228 255 Z"
+          fill="url(#petal3)"/>
+    <!-- Gold shimmer on inner petals -->
+    <path d="M 218 210 Q 226 204 235 210 Q 240 202 250 202"
+          fill="none" stroke="#E8C97A" stroke-width="0.7" opacity="0.6"/>
+
+    <!-- Rose centre -->
+    <circle cx="237" cy="238" r="18" fill="url(#centreRose)"/>
+    <circle cx="237" cy="238" r="12" fill="#3D1010" opacity="0.85"/>
+    <circle cx="237" cy="238" r="7" fill="#280A0A" opacity="0.9"/>
+    <!-- Centre gold highlight -->
+    <ellipse cx="233" cy="233" rx="3" ry="2.5" fill="#C39A38" opacity="0.25" transform="rotate(-20, 233, 233)"/>
+
+    <!-- ─── SECONDARY ROSE (upper area, smaller) ─── -->
+    <g transform="translate(300, 88) rotate(-15)">
+      <!-- Outer petals -->
+      <path d="M 0 0 Q -28 -18 -34 -40 Q -38 -58 -28 -68 Q -16 -76 -2 -68 Q 4 -74 14 -72 Q 26 -68 26 -54 Q 32 -66 44 -64 Q 56 -60 56 -46 Q 54 -32 42 -26 Q 52 -16 48 -2 Q 44 12 30 14 Q 34 26 26 34 Q 16 40 4 34 Q -6 42 -18 38 Q -30 32 -30 18 Q -38 14 -42 2 Q -44 -10 -36 -18 Q -26 -24 -14 -18 Q -8 -10 0 0 Z"
+            fill="url(#smallRose)" opacity="0.88" transform="scale(0.82)"/>
+      <!-- Gold edges -->
+      <path d="M -28 -18 Q -34 -40 -28 -68" fill="none" stroke="url(#goldEdge)" stroke-width="0.9" opacity="0.55" transform="scale(0.82)"/>
+      <!-- Mid petals -->
+      <path d="M 0 0 Q -15 -12 -16 -28 Q -16 -40 -6 -44 Q 4 -46 8 -36 Q 14 -44 24 -42 Q 34 -38 32 -26 Q 40 -24 40 -10 Q 40 2 28 6 Q 30 16 22 22 Q 12 26 4 18 Q -2 24 -12 20 Q -20 14 -18 4 Q -14 -4 -6 -2 Q -4 -2 0 0 Z"
+            fill="url(#petal2)" opacity="0.92" transform="scale(0.82)"/>
+      <!-- Centre -->
+      <circle cx="0" cy="0" r="11" fill="url(#centreRose)" transform="scale(0.82)"/>
+      <circle cx="0" cy="0" r="6" fill="#3A1010" opacity="0.85" transform="scale(0.82)"/>
+      <ellipse cx="-1.5" cy="-2" rx="2.2" ry="1.8" fill="#C39A38" opacity="0.22" transform="scale(0.82)"/>
+    </g>
+
+    <!-- ─── SMALL BUD (lower right of composition) ─── -->
+    <g transform="translate(305, 355)">
+      <path d="M 0 0 Q -12 -8 -14 -22 Q -14 -32 -6 -36 Q 2 -38 6 -30 Q 10 -36 18 -34 Q 26 -30 24 -18 Q 30 -16 28 0 Q 26 14 14 16 Q 16 24 8 28 Q 0 30 -4 22 Q -10 26 -18 20 Q -24 14 -22 4 Q -28 0 -28 -8 Q -26 -18 -16 -16 Q -10 -10 0 0 Z"
+            fill="url(#smallRose)" opacity="0.7" transform="scale(0.65)"/>
+      <circle cx="0" cy="0" r="7" fill="#3A1010" opacity="0.8" transform="scale(0.65)"/>
+    </g>
+
+    <!-- ─── SCATTERED PETALS ─── -->
+    <!-- Falling petal 1 -->
+    <path d="M 88 148 Q 75 135 80 118 Q 87 104 100 110 Q 112 95 120 105 Q 125 118 112 130 Q 118 144 106 152 Q 96 158 88 148 Z"
+          fill="url(#petalScatter)" opacity="0.45" filter="url(#petalBlur)"/>
+    <path d="M 88 148 Q 75 135 80 118 Q 87 104 100 110"
+          fill="none" stroke="#C39A38" stroke-width="0.6" opacity="0.35"/>
+
+    <!-- Falling petal 2 -->
+    <path d="M 52 218 Q 42 208 46 196 Q 52 185 62 190 Q 70 180 78 188 Q 82 198 74 207 Q 80 218 70 224 Q 60 229 52 218 Z"
+          fill="url(#petalScatter)" opacity="0.35" filter="url(#petalBlur)"/>
+
+    <!-- Falling petal 3 — small -->
+    <path d="M 145 165 Q 138 158 140 148 Q 144 140 152 144 Q 158 137 164 144 Q 167 152 160 158 Q 164 165 158 170 Q 150 174 145 165 Z"
+          fill="url(#petalScatter)" opacity="0.4" filter="url(#petalBlur)"/>
+
+    <!-- Falling petal 4 -->
+    <path d="M 348 252 Q 340 244 342 234 Q 346 225 354 228 Q 360 221 366 228 Q 370 237 363 244 Q 367 252 360 257 Q 352 261 348 252 Z"
+          fill="url(#petalScatter)" opacity="0.3" filter="url(#petalBlur)"/>
+
+    <!-- Falling petal 5 — tiny -->
+    <path d="M 172 412 Q 166 406 168 398 Q 172 391 178 395 Q 183 389 188 395 Q 191 402 185 408 Q 188 414 183 418 Q 177 422 172 412 Z"
+          fill="url(#petalScatter)" opacity="0.35" filter="url(#petalBlur)"/>
+
+    <!-- Falling petal 6 -->
+    <path d="M 268 420 Q 260 412 262 400 Q 267 390 276 394 Q 282 386 290 393 Q 294 403 286 412 Q 290 422 282 428 Q 273 433 268 420 Z"
+          fill="url(#petalScatter)" opacity="0.28" filter="url(#petalBlur)"/>
+
+    <!-- ─── SMALL ACCENT LEAVES around petals ─── -->
+    <path d="M 102 148 Q 118 138 128 122 Q 132 113 125 108"
+          fill="none" stroke="#253015" stroke-width="1.2" opacity="0.5"/>
+    <path d="M 102 148 Q 116 146 125 138 Q 131 130 128 122 Q 116 128 106 140 Z"
+          fill="#1E2C12" opacity="0.5"/>
+
+    <path d="M 342 250 Q 355 238 362 224"
+          fill="none" stroke="#253015" stroke-width="1" opacity="0.4"/>
+
+    <!-- ─── THIN GOLD ORNAMENTAL LINES (around composition) ─── -->
+    <!-- Subtle gold arc top -->
+    <path d="M 0 80 Q 120 20 240 15 Q 320 12 380 30"
+          fill="none" stroke="#C39A38" stroke-width="0.6" opacity="0.2"/>
+    <!-- Subtle gold arc bottom -->
+    <path d="M 0 430 Q 100 470 200 472 Q 310 470 400 450"
+          fill="none" stroke="#C39A38" stroke-width="0.6" opacity="0.18"/>
+  </svg>
+
+  <!-- ══════════════════════════════════════════
+       Vertical fade separator
+  ══════════════════════════════════════════ -->
+  <div class="fade-sep"></div>
+
+  <!-- ══════════════════════════════════════════
+       CENTER-RIGHT: Typography & Ornaments
+  ══════════════════════════════════════════ -->
+  <div class="content">
+
+    <!-- Micro label -->
+    <div class="micro-label">Premium Floral Gifting</div>
+
+    <!-- Top ornamental divider -->
+    <div class="ornament-line">
+      <div class="orn-rule"></div>
+      <!-- Fleur-de-lis ornament -->
+      <svg width="22" height="22" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+        <g fill="none" stroke="#C39A38" stroke-width="0.9" opacity="0.85">
+          <!-- Central stem -->
+          <line x1="11" y1="3" x2="11" y2="19"/>
+          <!-- Top fleur centre petal -->
+          <path d="M 11 3 Q 8 5 8 8 Q 8 11 11 11 Q 14 11 14 8 Q 14 5 11 3 Z" fill="#C39A38" fill-opacity="0.7" stroke="none"/>
+          <!-- Left petal -->
+          <path d="M 11 9 Q 6 7 4 10 Q 3 13 6 14 Q 9 14 11 11" fill="#C39A38" fill-opacity="0.5" stroke="none"/>
+          <!-- Right petal -->
+          <path d="M 11 9 Q 16 7 18 10 Q 19 13 16 14 Q 13 14 11 11" fill="#C39A38" fill-opacity="0.5" stroke="none"/>
+          <!-- Base collar -->
+          <path d="M 8 14 Q 11 15.5 14 14" stroke="#C39A38" stroke-width="0.9" fill="none"/>
+          <!-- Base drops -->
+          <path d="M 9 14 Q 9 17 11 18 Q 13 17 13 14" fill="#C39A38" fill-opacity="0.55" stroke="none"/>
+        </g>
+      </svg>
+      <div class="orn-rule rev"></div>
+    </div>
+
+    <!-- App name -->
+    <div class="app-name">The Royal Petals</div>
+
+    <!-- Bottom ornamental divider -->
+    <div class="ornament-line below">
+      <div class="orn-rule"></div>
+      <div class="orn-diamond"></div>
+      <div class="orn-rule rev"></div>
+    </div>
+
+    <!-- Tagline -->
+    <div class="tagline">Fresh Flowers. &nbsp; Timeless Moments.</div>
+
+    <!-- Sprig decoration below tagline -->
+    <div class="sprig">
+      <svg width="120" height="28" viewBox="0 0 120 28" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#C39A38" stroke-linecap="round" opacity="0.45">
+          <!-- Central stem -->
+          <line x1="60" y1="4" x2="60" y2="24" stroke-width="0.8"/>
+          <!-- Left branches -->
+          <line x1="60" y1="10" x2="48" y2="6" stroke-width="0.7"/>
+          <line x1="60" y1="15" x2="42" y2="11" stroke-width="0.6"/>
+          <line x1="60" y1="19" x2="38" y2="17" stroke-width="0.5"/>
+          <!-- Right branches -->
+          <line x1="60" y1="10" x2="72" y2="6" stroke-width="0.7"/>
+          <line x1="60" y1="15" x2="78" y2="11" stroke-width="0.6"/>
+          <line x1="60" y1="19" x2="82" y2="17" stroke-width="0.5"/>
+          <!-- Tiny leaf tips -->
+          <ellipse cx="47" cy="5.5" rx="2.5" ry="1.5" fill="#2A3518" stroke="none" opacity="0.6"/>
+          <ellipse cx="41" cy="10.5" rx="2" ry="1.2" fill="#2A3518" stroke="none" opacity="0.5"/>
+          <ellipse cx="73" cy="5.5" rx="2.5" ry="1.5" fill="#2A3518" stroke="none" opacity="0.6"/>
+          <ellipse cx="79" cy="10.5" rx="2" ry="1.2" fill="#2A3518" stroke="none" opacity="0.5"/>
+        </g>
+      </svg>
+    </div>
+
+  </div><!-- /.content -->
+
+  <!-- ══════════════════════════════════════════
+       Corner flourishes
+  ══════════════════════════════════════════ -->
+
+  <!-- Top-left corner -->
+  <svg class="corner-svg tl" width="55" height="55" viewBox="0 0 55 55" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#C39A38" stroke-linecap="round" opacity="0.45">
+      <line x1="2" y1="2" x2="40" y2="2" stroke-width="0.8"/>
+      <line x1="2" y1="2" x2="2" y2="40" stroke-width="0.8"/>
+      <path d="M 40 2 Q 28 2 22 8 Q 16 14 16 26" stroke-width="0.7"/>
+      <path d="M 2 40 Q 2 28 8 22 Q 14 16 26 16" stroke-width="0.7"/>
+      <circle cx="2" cy="2" r="1.5" fill="#C39A38" stroke="none" opacity="0.7"/>
+    </g>
+  </svg>
+
+  <!-- Top-right corner -->
+  <svg class="corner-svg tr" width="55" height="55" viewBox="0 0 55 55" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#C39A38" stroke-linecap="round" opacity="0.45">
+      <line x1="2" y1="2" x2="40" y2="2" stroke-width="0.8"/>
+      <line x1="2" y1="2" x2="2" y2="40" stroke-width="0.8"/>
+      <path d="M 40 2 Q 28 2 22 8 Q 16 14 16 26" stroke-width="0.7"/>
+      <path d="M 2 40 Q 2 28 8 22 Q 14 16 26 16" stroke-width="0.7"/>
+      <circle cx="2" cy="2" r="1.5" fill="#C39A38" stroke="none" opacity="0.7"/>
+    </g>
+  </svg>
+
+  <!-- Bottom-left corner -->
+  <svg class="corner-svg bl" width="55" height="55" viewBox="0 0 55 55" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#C39A38" stroke-linecap="round" opacity="0.45">
+      <line x1="2" y1="2" x2="40" y2="2" stroke-width="0.8"/>
+      <line x1="2" y1="2" x2="2" y2="40" stroke-width="0.8"/>
+      <path d="M 40 2 Q 28 2 22 8 Q 16 14 16 26" stroke-width="0.7"/>
+      <path d="M 2 40 Q 2 28 8 22 Q 14 16 26 16" stroke-width="0.7"/>
+      <circle cx="2" cy="2" r="1.5" fill="#C39A38" stroke="none" opacity="0.7"/>
+    </g>
+  </svg>
+
+  <!-- Bottom-right corner -->
+  <svg class="corner-svg br" width="55" height="55" viewBox="0 0 55 55" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#C39A38" stroke-linecap="round" opacity="0.45">
+      <line x1="2" y1="2" x2="40" y2="2" stroke-width="0.8"/>
+      <line x1="2" y1="2" x2="2" y2="40" stroke-width="0.8"/>
+      <path d="M 40 2 Q 28 2 22 8 Q 16 14 16 26" stroke-width="0.7"/>
+      <path d="M 2 40 Q 2 28 8 22 Q 14 16 26 16" stroke-width="0.7"/>
+      <circle cx="2" cy="2" r="1.5" fill="#C39A38" stroke="none" opacity="0.7"/>
+    </g>
+  </svg>
+
+</div><!-- /.banner -->
+
+</body>
+</html>

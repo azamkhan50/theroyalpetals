@@ -110,7 +110,7 @@ class OnboardingScreen2 extends StatelessWidget {
                       // Skip Button (Light background)
                       Expanded(
                         child: SizedBox(
-                          height: 55,
+                          height: (size.height * 0.07).clamp(48.0, 64.0),
                           child: TextButton(
                             onPressed: () {
                                 final authController =
@@ -149,7 +149,7 @@ class OnboardingScreen2 extends StatelessWidget {
                       // Next Button (Dark gold background)
                       Expanded(
                         child: SizedBox(
-                          height: 55,
+                          height: (size.height * 0.07).clamp(48.0, 64.0),
                           child: ElevatedButton(
                             onPressed: () {
                               Get.to(const OnboardingScreen3());

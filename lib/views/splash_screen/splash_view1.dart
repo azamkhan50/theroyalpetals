@@ -16,7 +16,7 @@ class SplashView1 extends StatelessWidget {
       body: SizedBox.expand(
         child: Image.asset(
           "assets/image/splash_1.png",
-          fit: BoxFit.cover,
+          fit: BoxFit.fill,
         ),
       ),
     );

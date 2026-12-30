@@ -36,6 +36,7 @@ class MyCartScreen extends StatelessWidget {
         // the UI automatically switches from "Empty" to your List.
         debugPrint("UI Refresh: Cart has ${cartController.cartItems.length} items");
 
+        final double sw = MediaQuery.of(context).size.width;
         return Column(
           children: [
             Expanded(
@@ -47,7 +48,7 @@ class MyCartScreen extends StatelessWidget {
                       ),
                     )
                   : ListView.builder(
-                      padding: const EdgeInsets.all(20),
+                      padding: EdgeInsets.all(sw * 0.05),
                       itemCount: cartController.cartItems.length,
                       itemBuilder: (context, index) {
                         final product = cartController.cartItems[index];
@@ -66,7 +67,7 @@ class MyCartScreen extends StatelessWidget {
             // This part stays visible even if cart is empty, 
             // but the values will update to SAR 0.00
             Container(
-              padding: const EdgeInsets.all(20),
+              padding: EdgeInsets.all(sw * 0.05),
               decoration: const BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.only(

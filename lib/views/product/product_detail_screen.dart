@@ -202,6 +202,7 @@ final Product product;
 
     const Color textGrey = Color(0xFF6F6F6F);
 final ProductController productController = Get.find<ProductController>();
+    final double sw = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: RoyalAppBar(
@@ -242,7 +243,7 @@ final ProductController productController = Get.find<ProductController>();
             Container(
   width: double.infinity,
   height: MediaQuery.of(context).size.height * 0.4,
-  margin: const EdgeInsets.all(16),
+  margin: EdgeInsets.all(sw * 0.04),
   child: ClipRRect(
     borderRadius: BorderRadius.circular(20),
     child: CachedNetworkImage(
@@ -267,7 +268,7 @@ final ProductController productController = Get.find<ProductController>();
             // ),
 
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: EdgeInsets.symmetric(horizontal: sw * 0.05),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -275,7 +276,7 @@ final ProductController productController = Get.find<ProductController>();
                   Text(
                     product.title ?? "No Title",
                     style: GoogleFonts.cabin(
-                      fontSize: 20,
+                      fontSize: (sw * 0.05).clamp(16.0, 24.0),
                       fontWeight: FontWeight.w500,
                       color: Colors.black87,
                     ),
@@ -286,12 +287,12 @@ final ProductController productController = Get.find<ProductController>();
                   Text(
                     "SAR ${product.price}",
                     style: GoogleFonts.cabin(
-                      fontSize: 22,
+                      fontSize: (sw * 0.055).clamp(18.0, 26.0),
                       fontWeight: FontWeight.bold,
                       color: Colors.black,
                     ),
                   ),
-                  
+
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 15),
                     child: Divider(color: Colors.black12),
@@ -301,7 +302,7 @@ final ProductController productController = Get.find<ProductController>();
                   Text(
                     "Product Description",
                     style: GoogleFonts.cabin(
-                      fontSize: 16,
+                      fontSize: (sw * 0.04).clamp(14.0, 20.0),
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -309,7 +310,7 @@ final ProductController productController = Get.find<ProductController>();
                   Text(
                     product.description ?? "No description available.",
                     style: GoogleFonts.cabin(
-                      fontSize: 14,
+                      fontSize: (sw * 0.035).clamp(12.0, 17.0),
                       color: textGrey,
                       height: 1.5,
                     ),
@@ -324,7 +325,7 @@ final ProductController productController = Get.find<ProductController>();
                   Text(
                     "Payments",
                     style: GoogleFonts.cabin(
-                      fontSize: 16,
+                      fontSize: (sw * 0.04).clamp(14.0, 20.0),
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -332,7 +333,7 @@ final ProductController productController = Get.find<ProductController>();
                   Text(
                     "Credit card or cash on delivery",
                     style: GoogleFonts.cabin(
-                      fontSize: 14,
+                      fontSize: (sw * 0.035).clamp(12.0, 17.0),
                       color: textGrey,
                     ),
                   ),

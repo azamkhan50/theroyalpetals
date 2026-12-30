@@ -50,12 +50,14 @@ class RoyalAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
             )
           : null, 
-      title: Text(
-        title,
-        style: GoogleFonts.cabin(
-          color: brandGold,
-          fontWeight: FontWeight.w600,
-          fontSize: 22,
+      title: Builder(
+        builder: (ctx) => Text(
+          title,
+          style: GoogleFonts.cabin(
+            color: brandGold,
+            fontWeight: FontWeight.w600,
+            fontSize: (MediaQuery.of(ctx).size.width * 0.055).clamp(18.0, 26.0),
+          ),
         ),
       ),
       actions: actions != null 

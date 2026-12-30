@@ -12,12 +12,13 @@ class CustomBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Your brand gold color from RGBA(195, 154, 56, 1)
     const Color brandGold = Color(0xFFC39A38);
     const Color inactiveGrey = Color(0xFF9E9E9E);
+    final double sh = MediaQuery.of(context).size.height;
+    final double navHeight = (sh * 0.1).clamp(75.0, 100.0);
 
     return Container(
-      height: 85,
+      height: navHeight,
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: const BorderRadius.only(
@@ -48,38 +49,44 @@ class CustomBottomBar extends StatelessWidget {
   Widget _buildNavItem(int index, IconData icon, String label, Color activeColor, Color inactiveColor) {
     bool isSelected = currentIndex == index;
 
-    return GestureDetector(
-      onTap: () => onTap(index),
-      behavior: HitTestBehavior.opaque,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              // Apply the specific 2.2px border only if selected
-              border: isSelected 
-                  ? Border.all(color: activeColor, width: 2.2) 
-                  : Border.all(color: Colors.transparent, width: 2.2),
-            ),
-            child: Icon(
-              icon,
-              color: isSelected ? activeColor : inactiveColor,
-              size: 26,
-            ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final double sw = MediaQuery.of(context).size.width;
+        final double iconSize = (sw * 0.065).clamp(22.0, 32.0);
+        final double fontSize = (sw * 0.028).clamp(10.0, 14.0);
+        return GestureDetector(
+          onTap: () => onTap(index),
+          behavior: HitTestBehavior.opaque,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  border: isSelected
+                      ? Border.all(color: activeColor, width: 2.2)
+                      : Border.all(color: Colors.transparent, width: 2.2),
+                ),
+                child: Icon(
+                  icon,
+                  color: isSelected ? activeColor : inactiveColor,
+                  size: iconSize,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                label,
+                style: TextStyle(
+                  color: isSelected ? activeColor : inactiveColor,
+                  fontSize: fontSize,
+                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            style: TextStyle(
-              color: isSelected ? activeColor : inactiveColor,
-              fontSize: 12,
-              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

@@ -222,7 +222,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 // Register Button
                 SizedBox(
                   width: double.infinity,
-                  height: 55,
+                  height: (size.height * 0.07).clamp(48.0, 62.0),
                   child: CustomButton(
                     title: "Register",
                     onPressed: () {
@@ -278,9 +278,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   Widget _socialButton(String label, String iconPath) {
+    final double sw = MediaQuery.of(context).size.width;
     return Expanded(
       child: Container(
-        height: 50,
+        height: (sw * 0.13).clamp(44.0, 58.0),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(8),

@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:royalpetals/controller/ProductController.dart';
-import 'package:royalpetals/views/home/product_detail_screen.dart'
-    show ProductDetailScreen;
+import 'package:royalpetals/utils/responsive.dart';
 import 'package:royalpetals/views/product/product_detail_screen.dart'
     show ProductDetailScreen;
 
@@ -17,6 +16,8 @@ class AllProducts extends StatelessWidget {
 
     const Color textGrey = Color(0xFF6F6F6F);
     const Color bgGrey = Color(0xFFFBFBFB);
+    final int cols = R.gridCols(context);
+    final double sw = R.w(context);
 
     return Obx(() {
       // 1. Check Loading State First
@@ -52,13 +53,13 @@ class AllProducts extends StatelessWidget {
       return GridView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+        padding: EdgeInsets.symmetric(horizontal: sw * 0.04, vertical: 10),
         itemCount: controller.filteredProducts.length,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: cols,
           mainAxisSpacing: 20,
           crossAxisSpacing: 15,
-          childAspectRatio: 0.72,
+          childAspectRatio: R.isTablet(context) ? 0.78 : 0.72,
         ),
         itemBuilder: (context, index) {
           final product = controller.filteredProducts[index];

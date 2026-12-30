@@ -117,7 +117,7 @@ class _PromoCarouselState extends State<PromoCarousel> {
     return Column(
       children: [
         SizedBox(
-          height: 200, // Slightly reduced height to fit better
+          height: MediaQuery.of(context).size.height * 0.22,
           child: PageView.builder(
             controller: _pageController,
             onPageChanged: (index) => setState(() => _currentPage = index),

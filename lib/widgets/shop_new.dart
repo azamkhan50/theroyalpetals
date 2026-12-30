@@ -13,11 +13,12 @@ class ShowNew extends StatelessWidget {
     final ProductController productController = Get.find<ProductController>();
     final categories = ["All", "Perfumes", "Flowers and Chocolates", "Father Day "];
 
+    final double sw = MediaQuery.of(context).size.width;
     return SizedBox(
-      height: 40,
+      height: (sw * 0.1).clamp(38.0, 52.0),
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.only(left: 20),
+        padding: EdgeInsets.only(left: sw * 0.05),
         itemCount: categories.length,
         itemBuilder: (context, index) {
           return Obx(() {

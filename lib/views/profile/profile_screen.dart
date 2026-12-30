@@ -9,6 +9,7 @@ import 'package:royalpetals/widgets/app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // Replace with your actual controller path
 class ProfileScreen extends StatelessWidget {
@@ -67,9 +68,9 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: 30),
 
             // 2. Main Action Grid
-            _buildGridSection(),
+            // _buildGridSection(context),
 
-            const SizedBox(height: 30),
+            // const SizedBox(height: 30),
 
             // 3. Enquiries Section
             _buildEnquiriesSection(authController),
@@ -99,25 +100,61 @@ class ProfileScreen extends StatelessWidget {
 
   // --- Helper Methods ---
 
-  Widget _buildGridSection() {
-    return GridView.count(
-      crossAxisCount: 2,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: 10,
-      crossAxisSpacing: 10,
-      childAspectRatio: 2.2,
-      children: [
-        _buildGridItem(Icons.inventory_2_outlined, "My Orders"),
-        _buildGridItem(Icons.calendar_today_outlined, "Reminders"),
-        _buildGridItem(Icons.chat_bubble_outline, "Chat with Us"),
-        _buildGridItem(Icons.location_on_outlined, "Saved Addresses"),
-      ],
+  Widget _buildGridSection(BuildContext context) {
+    final double screenWidth = MediaQuery.of(context).size.width;
+    final bool isTablet = screenWidth >= 600;
+    final double spacing = isTablet ? 16 : 10;
+
+    // On iPad the grid is wide enough that a fixed 2.2 aspect ratio turns the
+    // tiles into oversized slabs, so cap how wide the grid gets and clamp the
+    // tile height instead of letting it scale with the screen.
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 700),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final double tileWidth = (constraints.maxWidth - spacing) / 2;
+            final double tileHeight = (tileWidth / 2.2).clamp(64.0, 96.0);
+
+            return GridView.count(
+              crossAxisCount: 2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: spacing,
+              crossAxisSpacing: spacing,
+              childAspectRatio: tileWidth / tileHeight,
+              children: [
+                _buildGridItem(
+                  Icons.inventory_2_outlined,
+                  "My Orders",
+                  isTablet,
+                ),
+                _buildGridItem(
+                  Icons.calendar_today_outlined,
+                  "Reminders",
+                  isTablet,
+                ),
+                _buildGridItem(
+                  Icons.chat_bubble_outline,
+                  "Chat with Us",
+                  isTablet,
+                ),
+                _buildGridItem(
+                  Icons.location_on_outlined,
+                  "Saved Addresses",
+                  isTablet,
+                ),
+              ],
+            );
+          },
+        ),
+      ),
     );
   }
 
-  Widget _buildGridItem(IconData icon, String title) {
+  Widget _buildGridItem(IconData icon, String title, bool isTablet) {
     return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(4),
@@ -125,13 +162,15 @@ class ProfileScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: const Color(0xFFC39A38), size: 24),
-          const SizedBox(width: 10),
+          Icon(icon, color: const Color(0xFFC39A38), size: isTablet ? 28 : 24),
+          SizedBox(width: isTablet ? 14 : 10),
           Flexible(
             child: Text(
               title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: GoogleFonts.cabin(
-                fontSize: 13,
+                fontSize: isTablet ? 16 : 13,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -150,10 +189,10 @@ class ProfileScreen extends StatelessWidget {
           style: GoogleFonts.cabin(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 15),
-        _buildListItem(Icons.money_outlined, "Currency : SAR"),
-        _buildListItem(Icons.lightbulb_outline, "Birthday / Wedding Decor"),
-        _buildListItem(Icons.card_giftcard, "Corporate Gifts"),
-        _buildListItem(Icons.storefront_outlined, "Become A Partner"),
+        // _buildListItem(Icons.money_outlined, "Currency : SAR"),
+        // _buildListItem(Icons.lightbulb_outline, "Birthday / Wedding Decor"),
+        // _buildListItem(Icons.card_giftcard, "Corporate Gifts"),
+        // _buildListItem(Icons.storefront_outlined, "Become A Partner"),
 
         // Logout Button
         _buildListItem(
@@ -174,6 +213,30 @@ class ProfileScreen extends StatelessWidget {
               },
             );
           },
+          textColor: Colors.redAccent,
+        ),
+         _buildListItem(
+          Icons.delete,
+          "Delet Account",
+          onTap: () {
+            // Show a confirmation dialog (Optional but recommended)
+            Get.defaultDialog(
+              title: "Delete Account",
+              middleText: "Are you sure you want to Delete your Account?",
+              textConfirm: "Yes",
+              textCancel: "No",
+              confirmTextColor: Colors.white,
+              buttonColor: const Color(0xFFC39A38),
+              onConfirm: ()async {
+final pref = await SharedPreferences.getInstance();
+final cid = await pref.getString('cid')??'';
+auth.deleteAccount(cid);
+                // CALL THE CONTROLLER METHOD HERE
+              //  auth.deleteAccount();
+              },
+            );
+          },
+          
           textColor: Colors.redAccent,
         ),
         // _buildListItem(

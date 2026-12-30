@@ -323,10 +323,12 @@ class CartItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const Color textGrey = Color(0xFF6F6F6F);
+    final double sw = MediaQuery.of(context).size.width;
+    final double imgSize = (sw * 0.24).clamp(80.0, 130.0);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 15),
-      padding: const EdgeInsets.all(15),
+      padding: EdgeInsets.all(sw * 0.04),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
@@ -348,13 +350,12 @@ class CartItemCard extends StatelessWidget {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: Image.network(
-                      // OPTIMIZED: Use the getter from your model
-                      item.image, 
-                      width: 100,
-                      height: 100,
+                      item.image,
+                      width: imgSize,
+                      height: imgSize,
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) =>
-                          const Icon(Icons.broken_image, size: 50, color: Colors.grey),
+                          Icon(Icons.broken_image, size: imgSize * 0.5, color: Colors.grey),
                     ),
                   ),
                   const SizedBox(width: 15),

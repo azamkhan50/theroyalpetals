@@ -8,9 +8,9 @@ class SearchBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.all(15),
+      margin: EdgeInsets.all(MediaQuery.of(context).size.width * 0.04),
       padding: const EdgeInsets.symmetric(horizontal: 15),
-      height: 50,
+      height: (MediaQuery.of(context).size.width * 0.13).clamp(46.0, 60.0),
       decoration: BoxDecoration(
         color: Colors.grey[100],
         borderRadius: BorderRadius.circular(30),

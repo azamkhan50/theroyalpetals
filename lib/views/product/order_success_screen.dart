@@ -30,33 +30,27 @@ class OrderSuccessScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: Container(
+      body: Builder(builder: (context) {
+        final double sw = MediaQuery.of(context).size.width;
+        return Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 30),
+        padding: EdgeInsets.symmetric(horizontal: sw * 0.08),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // 1. Success Icon with Fireworks/Confetti
-            Stack(
-              alignment: Alignment.center,
-              children: [
-                // You can use a Lottie file here for actual animation
-                // or an Image.asset for the background decoration
-              
-                Container(
-                  height: 120,
-                  width: 120,
-                  decoration: const BoxDecoration(
-                    color: Colors.black,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.check,
-                    color: Colors.white,
-                    size: 60,
-                  ),
-                ),
-              ],
+            // 1. Success Icon
+            Container(
+              height: sw * 0.3,
+              width: sw * 0.3,
+              decoration: const BoxDecoration(
+                color: Colors.black,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.check,
+                color: Colors.white,
+                size: sw * 0.15,
+              ),
             ),
             const SizedBox(height: 40),
 
@@ -65,7 +59,7 @@ class OrderSuccessScreen extends StatelessWidget {
               "Your order is successfully\npurchased",
               textAlign: TextAlign.center,
               style: GoogleFonts.cabin(
-                fontSize: 22,
+                fontSize: (sw * 0.055).clamp(18.0, 26.0),
                 fontWeight: FontWeight.bold,
                 color: Colors.black,
               ),
@@ -77,7 +71,7 @@ class OrderSuccessScreen extends StatelessWidget {
               "Your order is being prepared to be\nshipped to you on time",
               textAlign: TextAlign.center,
               style: GoogleFonts.cabin(
-                fontSize: 14,
+                fontSize: (sw * 0.035).clamp(12.0, 17.0),
                 color: Colors.grey[700],
                 height: 1.5,
               ),
@@ -144,7 +138,8 @@ class OrderSuccessScreen extends StatelessWidget {
             ),
           ],
         ),
-      ),
+      );
+      }),
     );
   }
 

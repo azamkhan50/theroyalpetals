@@ -9,15 +9,16 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double sw = MediaQuery.of(context).size.width;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
+      padding: EdgeInsets.symmetric(horizontal: sw * 0.05, vertical: 10),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title, style: GoogleFonts.cabin(fontSize: 16, fontWeight: FontWeight.w400)),
+          Text(title, style: GoogleFonts.cabin(fontSize: (sw * 0.04).clamp(14.0, 20.0), fontWeight: FontWeight.w400)),
           GestureDetector(
-            onTap: () => Get.to(() => FeatureProductScreen()), // Navigate to the feature product screen
-            child: Text("See All", style: GoogleFonts.cabin(fontSize: 12, fontWeight: FontWeight.w400, color: Colors.grey))),
+            onTap: () => Get.to(() => FeatureProductScreen()),
+            child: Text("See All", style: GoogleFonts.cabin(fontSize: (sw * 0.03).clamp(11.0, 15.0), fontWeight: FontWeight.w400, color: Colors.grey))),
         ],
       ),
     );

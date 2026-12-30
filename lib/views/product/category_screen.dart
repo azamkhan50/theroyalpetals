@@ -92,11 +92,14 @@ class CategoryScreen extends StatelessWidget {
       //     ),
       //   ],
       // ),
-      body: Column(
+      body: Builder(builder: (context) {
+        final double sw = MediaQuery.of(context).size.width;
+        final double sh = MediaQuery.of(context).size.height;
+        return Column(
         children: [
           // 1. Tab Selection (Shop by Moments / Shop by Combos)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+            padding: EdgeInsets.symmetric(horizontal: sw * 0.05, vertical: 10),
             child: Row(
               children: [
                 _buildTabButton("Shop by Moments", true, brandGold),
@@ -110,16 +113,16 @@ class CategoryScreen extends StatelessWidget {
           Expanded(
             child:
             ListView.builder(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        padding: EdgeInsets.symmetric(horizontal: sw * 0.05, vertical: 10),
         itemCount: categoryImages.length,
         itemBuilder: (context, index) {
           return InkWell(
             onTap: () {
               Get.toNamed(AppRoutes.featured);
-             
+
             },
             child: Container(
-              height: 160, // Height adjusted for better image visibility
+              height: sh * 0.2,
               margin: const EdgeInsets.only(bottom: 15),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(15),
@@ -206,7 +209,8 @@ class CategoryScreen extends StatelessWidget {
             // ),
           ),
         ],
-      ),
+      );
+    }),
     );
   }
 

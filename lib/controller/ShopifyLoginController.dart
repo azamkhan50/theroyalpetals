@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:flutter_appauth/flutter_appauth.dart';
 import 'package:get/get.dart';
@@ -13,6 +16,7 @@ class ShopifyLoginController extends GetxController {
 
   // User Data Observables
   var userName = "Guest User".obs;
+  var cid = "".obs;
   var userEmail = "Not Logged In".obs;
   var accessToken = "".obs;
 
@@ -42,11 +46,12 @@ class ShopifyLoginController extends GetxController {
   }
 
   // Save data to phone storage
-  Future<void> _saveUserData(String token, String name, String email) async {
+  Future<void> _saveUserData(String token, String name, String email,String cid) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('access_token', token);
     await prefs.setString('user_name', name);
     await prefs.setString('user_email', email);
+    await prefs.setString('cid', cid);
   }
 
   // Clear data (Logout)
@@ -61,13 +66,49 @@ class ShopifyLoginController extends GetxController {
     Get.offAllNamed(AppRoutes.login);
   }
 
+Future<bool> deleteAccount(String id) async {
+  final uri = Uri.parse(
+    'https://nifdo.com/acc/delete.php?id=$id',
+  );
+
+  try {
+    final response = await http.delete(uri);
+
+    if (response.statusCode == 200) {
+       final prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+     accessToken.value = "";
+    userName.value = "Guest User";
+    userEmail.value = "Not Logged In";
+    
+    Get.offAllNamed(AppRoutes.login);
+      print('Account deleted: ${response.body}');
+      return true;
+    } else {
+       final prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+     accessToken.value = "";
+    userName.value = "Guest User";
+    userEmail.value = "Not Logged In";
+    
+    Get.offAllNamed(AppRoutes.login);
+      print('Delete failed: ${response.statusCode}');
+      print(response.body);
+      return false;
+    }
+  } catch (e) {
+    print('Error: $e');
+    return false;
+  }
+}
   // --- LOGIN LOGIC ---
 
   Future<void> loginWithEmail() async {
     isLoggingIn.value = true;
     try {
-      final result = await _appAuth.authorizeAndExchangeCode(
-        AuthorizationTokenRequest(
+      // Step 1: browser OAuth — returns auth code only, no ID token parsing
+      final authResult = await _appAuth.authorize(
+        AuthorizationRequest(
           _clientId,
           _redirectUrl,
           loginHint: email.value,
@@ -82,33 +123,81 @@ class ShopifyLoginController extends GetxController {
         ),
       );
 
-      if (result != null && result.accessToken != null) {
-        accessToken.value = result.accessToken!;
-
-        // DECODE JWT TOKEN
-        Map<String, dynamic> decodedToken = JwtDecoder.decode(result.accessToken!);
-
-        // Safely extract email and name
-        userEmail.value = decodedToken['email'] ?? email.value;
-        userName.value = decodedToken['name'] ?? (userEmail.value.contains('@') ? userEmail.value.split('@')[0] : "User");
-
-        // SAVE TO LOCAL STORAGE
-        await _saveUserData(accessToken.value, userName.value, userEmail.value);
-
-        debugPrint("Logged in and saved: ${userName.value}");
-        Get.offAllNamed(AppRoutes.mainNav);
+      if (authResult == null || authResult.authorizationCode == null) {
+        throw Exception('Authorization cancelled');
       }
+
+      // Step 2: manual token exchange — bypasses AppAuth ID token validation
+      final tokenData = await _exchangeCodeForToken(
+        code: authResult.authorizationCode!,
+        codeVerifier: authResult.codeVerifier,
+      );
+
+      final token = tokenData['access_token'] as String? ?? '';
+      accessToken.value = token;
+
+      // Decode access token for user info
+      try {
+        final decoded = JwtDecoder.decode(token);
+        print(decoded);
+        userEmail.value = (decoded['email'] as String?) ?? email.value;
+        final name = decoded['name'] as String?;
+        cid.value = (decoded['sub'].toString() );
+        userName.value = name?.isNotEmpty == true
+            ? name!
+            : (userEmail.value.contains('@') ? userEmail.value.split('@')[0] : 'User');
+      } catch (_) {
+        userEmail.value = email.value;
+        userName.value = email.value.contains('@') ? email.value.split('@')[0] : 'User';
+      }
+
+      await _saveUserData(accessToken.value, userName.value, userEmail.value, cid.value);
+      debugPrint('Logged in: ${userName.value}');
+      Get.offAllNamed(AppRoutes.mainNav);
     } catch (e) {
-      debugPrint("Login Error: $e");
+      debugPrint('Login Error: $e');
       Get.snackbar(
-        "Error",
-        "Login failed: $e",
+        'Error',
+        'Login failed. Please try again.',
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Colors.redAccent,
         colorText: Colors.white,
       );
     } finally {
       isLoggingIn.value = false;
+    }
+  }
+
+  Future<Map<String, dynamic>> _exchangeCodeForToken({
+    required String code,
+    String? codeVerifier,
+  }) async {
+    final client = HttpClient();
+    try {
+      final request = await client.postUrl(
+        Uri.parse('https://shopify.com/authentication/81516691692/oauth/token'),
+      );
+
+      final params = <String, String>{
+        'grant_type': 'authorization_code',
+        'client_id': _clientId,
+        'redirect_uri': _redirectUrl,
+        'code': code,
+        if (codeVerifier != null) 'code_verifier': codeVerifier,
+      };
+
+      final body = params.entries
+          .map((e) => '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value)}')
+          .join('&');
+
+      request.headers.set(HttpHeaders.contentTypeHeader, 'application/x-www-form-urlencoded');
+      request.write(body);
+
+      final response = await request.close();
+      final responseBody = await response.transform(utf8.decoder).join();
+      return jsonDecode(responseBody) as Map<String, dynamic>;
+    } finally {
+      client.close();
     }
   }
 }

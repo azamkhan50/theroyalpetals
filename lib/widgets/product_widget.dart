@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:royalpetals/controller/ProductController.dart';
+import 'package:royalpetals/utils/responsive.dart';
 import 'package:royalpetals/views/product/product_detail_screen.dart';
 
 class ProductHorizontalList extends StatelessWidget {
@@ -10,19 +11,17 @@ class ProductHorizontalList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ProductController controller = Get.find<ProductController>();
+    final double cardWidth = R.productCardWidth(context);
+    final double imgSize = R.productCardImageHeight(context);
+    final double listHeight = R.productListHeight(context);
 
     return SizedBox(
-      height: 280,
+      height: listHeight,
       child: Obx(() {
-        // Show loader while fetching category data
         if (controller.isFilterLoading.value || controller.isInitialLoading.value) {
-    return const Center(child: CircularProgressIndicator());
-  }
-        // if (controller.isFilterLoading.value) {
-        //   return const Center(child: CircularProgressIndicator());
-        // }
+          return const Center(child: CircularProgressIndicator());
+        }
 
-        // CRITICAL CHANGE: Use filteredProducts instead of allProducts
         final listToShow = controller.filteredProducts;
 
         if (listToShow.isEmpty) {
@@ -31,7 +30,7 @@ class ProductHorizontalList extends StatelessWidget {
 
         return ListView.builder(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.only(left: 20, top: 15),
+          padding: EdgeInsets.only(left: R.w(context) * 0.05, top: 15),
           itemCount: listToShow.length,
           itemBuilder: (context, index) {
             final product = listToShow[index];
@@ -39,7 +38,7 @@ class ProductHorizontalList extends StatelessWidget {
             return GestureDetector(
               onTap: () => Get.to(() => ProductDetailScreen(product: product)),
               child: Container(
-                width: 170,
+                width: cardWidth,
                 margin: const EdgeInsets.only(right: 15),
                 decoration: BoxDecoration(
                   color: const Color(0xFFFBFBFB),
@@ -51,11 +50,11 @@ class ProductHorizontalList extends StatelessWidget {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(10),
                       child: Image.network(
-                        product.images.isNotEmpty 
-                          ? product.images.first.originalSrc 
-                          : 'https://via.placeholder.com/160',
-                        height: 160,
-                        width: 160,
+                        product.images.isNotEmpty
+                            ? product.images.first.originalSrc
+                            : 'https://via.placeholder.com/160',
+                        height: imgSize,
+                        width: cardWidth,
                         fit: BoxFit.cover,
                       ),
                     ),

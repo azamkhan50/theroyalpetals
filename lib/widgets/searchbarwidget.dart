@@ -12,7 +12,7 @@ class SearchBarWidget extends StatelessWidget {
     final ProductController controller = Get.find<ProductController>();
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+      padding: EdgeInsets.symmetric(horizontal: MediaQuery.of(context).size.width * 0.05),
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,

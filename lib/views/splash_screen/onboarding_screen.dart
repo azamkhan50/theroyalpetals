@@ -102,7 +102,7 @@ class OnboardingScreen extends StatelessWidget {
                     children: [
                       Expanded(
                         child: SizedBox(
-                          height: 56,
+                          height: (size.height * 0.07).clamp(48.0, 64.0),
                           child: TextButton(
                             onPressed: () {
                               // 1. Access the Login Controller
@@ -164,7 +164,7 @@ class OnboardingScreen extends StatelessWidget {
                       // Next Button
                       Expanded(
                         child: SizedBox(
-                          height: 56,
+                          height: (size.height * 0.07).clamp(48.0, 64.0),
                           child: ElevatedButton(
                             onPressed: () {
                               Get.to(const OnboardingScreen2());

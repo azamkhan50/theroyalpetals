@@ -26,6 +26,9 @@ class FavoritesScreen extends StatelessWidget {
           return const Center(child: Text("Your favorites list is empty!"));
         }
 
+        final double sw = MediaQuery.of(context).size.width;
+        final double imgSize = (sw * 0.15).clamp(50.0, 80.0);
+
         return ListView.builder(
           padding: const EdgeInsets.all(10),
           itemCount: productController.favoriteProducts.length,
@@ -37,7 +40,7 @@ class FavoritesScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8),
                   child: Image.network(
                     product.images.first.originalSrc,
-                    width: 60, height: 60, fit: BoxFit.cover,
+                    width: imgSize, height: imgSize, fit: BoxFit.cover,
                   ),
                 ),
                 title: Text(product.title),

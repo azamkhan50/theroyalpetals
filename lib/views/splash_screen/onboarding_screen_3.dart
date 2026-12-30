@@ -29,7 +29,7 @@ class OnboardingScreen3 extends StatelessWidget {
         child: SizedBox.expand(
           child: Image.asset(
             "assets/image/splash_screen3.png",
-            fit: BoxFit.cover,
+            fit: BoxFit.fill,
           ),
         ),
       ),
